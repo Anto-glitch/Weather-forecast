@@ -14,7 +14,7 @@ export function WeatherStatus({ isLoading, isError, generationTime }: WeatherSta
       : `Weather App ${generationTime ?? ''}`;
 
   return (
-    <View >
+    <View>
       <Text className="text-xl font-bold text-blue-500">{message}</Text>
     </View>
   );
