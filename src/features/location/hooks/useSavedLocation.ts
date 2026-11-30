@@ -19,8 +19,8 @@ export function useSavedLocation() {
     } catch (e) {
       setError(true);
       console.log('error with reading data', e);
-    }finally{
-        setIsLoading(false);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -28,13 +28,13 @@ export function useSavedLocation() {
     setIsLoading(true);
     setError(false);
     let newLocation: Coordinates | null = null;
-    try{
+    try {
       newLocation = await getCurrentLocation();
-    }catch(e){
-        setError(true);
-        setIsLoading(false);
-        console.log("failed to get location", e);
-        return;
+    } catch (e) {
+      setError(true);
+      setIsLoading(false);
+      console.log('failed to get location', e);
+      return;
     }
     if (newLocation == null) {
       setError(true);
@@ -46,7 +46,7 @@ export function useSavedLocation() {
     try {
       await AsyncStorage.setItem('latest-coordinates', loc);
     } catch (e) {
-      setError(true);  
+      setError(true);
       console.log('errors with storing data', e);
     } finally {
       setIsLoading(false);
