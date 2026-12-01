@@ -3,7 +3,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Location from 'expo-location';
 import { coordinates, type Coordinates } from '../schemas/coordinatesSchema';
 import defaultCities from '../constants/DEFAULT_CITIES.json';
-import { set } from 'zod';
 
 export function useSavedCities() {
   const [location, setLocation] = useState<Coordinates | null>(null);
@@ -49,14 +48,22 @@ export function useSavedCities() {
       setIsLoading(false);
       return;
     }
-    const parsedCities = JSON.parse(defaultCitiesArray);
-    let foundCity = parsedCities.find((city: { id: string }) => city.id === searchedCity) || null;
+    let parsedCities: { id: string; name: string; latitude: number; longitude: number }[] = [];
+    try {
+      parsedCities = JSON.parse(defaultCitiesArray);
+    } catch (e) {
+      console.error('Error occurred while parsing default cities:', e);
+      setError(true);
+      setIsLoading(false);
+      return;
+    }
+    const foundCity = parsedCities.find((city: { id: string }) => city.id === searchedCity) || null;
     if (foundCity !== null) {
-      foundCity = coordinates.parse({
+      const foundCoordinates = coordinates.parse({
         latitude: foundCity.latitude,
         longitude: foundCity.longitude,
       });
-      setLocation(foundCity);
+      setLocation(foundCoordinates);
       setIsLoading(false);
       return;
     }
