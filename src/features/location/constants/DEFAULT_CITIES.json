@@ -1,0 +1,34 @@
+{
+  "default_cities": [
+    {
+      "id": "warszawa",
+      "name": "Warszawa",
+      "latitude": 52.2297,
+      "longitude": 21.0122
+    },
+    {
+      "id": "krakow",
+      "name": "Kraków",
+      "latitude": 50.0647,
+      "longitude": 19.945
+    },
+    {
+      "id": "poznan",
+      "name": "Poznań",
+      "latitude": 52.4064,
+      "longitude": 16.9252
+    },
+    {
+      "id": "wroclaw",
+      "name": "Wrocław",
+      "latitude": 51.1079,
+      "longitude": 17.0385
+    },
+    {
+      "id": "gdansk",
+      "name": "Gdańsk",
+      "latitude": 54.352,
+      "longitude": 18.6466
+    }
+  ]
+}

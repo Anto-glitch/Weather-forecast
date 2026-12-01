@@ -1,26 +1,29 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { useWeather } from '../features/weatherAPI/queries/weatherQuery';
+import { WeatherStatus } from '../features/weatherAPI/components/WeatherStatus';
+import { useSavedLocation } from '../features/location/hooks/useSavedLocation';
+import { LocationTest } from '../features/location/components/LocationTest';
 
 export default function App() {
-  const { data, isLoading, isError } = useWeather(52.52, 13.41);
-  if (isLoading) {
-    return (
-      <View className="flex-1 items-center justify-center bg-white">
-        <Text className="text-xl font-bold text-blue-500">Loading...</Text>
-      </View>
-    );
-  }
-  if (isError) {
-    return (
-      <View className="flex-1 items-center justify-center bg-white">
-        <Text className="text-xl font-bold text-blue-500">Error</Text>
-      </View>
-    );
-  }
+  const { location, loading, error, refreshLocation } = useSavedLocation();
+  const latitude = location?.latitude ?? 52.52;
+  const longitude = location?.longitude ?? 13.42;
+
+  const { data, isLoading, isError } = useWeather(latitude, longitude);
 
   return (
     <View className="flex-1 items-center justify-center bg-white">
-      <Text className="text-xl font-bold text-blue-500">Weather App {data?.generationtime_ms}</Text>
+      <WeatherStatus
+        isLoading={isLoading}
+        isError={isError}
+        generationTime={data?.generationtime_ms}
+      />
+      <LocationTest
+        location={location}
+        loading={loading}
+        error={error}
+        onRefresh={refreshLocation}
+      />
     </View>
   );
 }

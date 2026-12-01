@@ -19,6 +19,6 @@ jobs:
       - name: install dependencies
         run: npm ci
       - name: check types
-        run: tsc --noEmit
+        run: npx tsc --noEmit
       - name: run linting
         run: npx eslint . --fix
