@@ -11,7 +11,12 @@ type LocationTestProps = {
 };
 
 export function LocationTest({ location, loading, error, onRefresh }: LocationTestProps) {
-  const { location: cityLocation, loading: cityLoading, error: cityError, findCityById } = useSavedCities();
+  const {
+    location: cityLocation,
+    loading: cityLoading,
+    error: cityError,
+    findCityById,
+  } = useSavedCities();
   const [textInputValue, setTextInputValue] = useState('');
 
   const buttonTitle = loading
